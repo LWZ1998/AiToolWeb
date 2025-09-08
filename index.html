@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>信息收集器</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>信息收集器</h1>
+    <nav>
+      <a href="summary.html" class="link">查看汇总 →</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>添加条目</h2>
+      <!-- 收集表单：文字 + 多图上传 -->
+      <form id="entry-form" class="form" autocomplete="off">
+        <label class="field">
+          <span class="field-label">文字内容</span>
+          <textarea id="text-input" rows="6" placeholder="在这里输入要收集的文字..."></textarea>
+        </label>
+
+        <label class="field">
+          <span class="field-label">图片（可多选）</span>
+          <input id="image-input" type="file" accept="image/*" multiple>
+        </label>
+
+        <div id="image-preview" class="preview-grid" aria-live="polite"></div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">添加条目</button>
+          <button type="button" id="clear-form" class="btn">清空表单</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>已添加（本页暂存）</h2>
+      <ul id="temp-list" class="entry-list"></ul>
+      <div class="actions">
+        <button type="button" id="save-to-storage" class="btn primary">保存到浏览器</button>
+        <button type="button" id="reset-temp" class="btn danger">清空本页暂存</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>数据仅保存在本地浏览器 · 请前往汇总页导出</small>
+  </footer>
+
+  <script src="scripts/storage.js"></script>
+  <script src="scripts/index.js"></script>
+</body>
+</html>
+
+
